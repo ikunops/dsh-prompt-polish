@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prompt polish",
+    "description": "Adds a Prompt polish button beside the memory mode badge in the composer: one click reads the intent, fills in implied steps, constraints, acceptance criteria, and precise terminology, then writes the task brief back and offers Undo. The model only fills a fixed JSON outline; the host verifies that paths, URLs, numbers, code, and quoted text from the original survive, and leaves the draft untouched with an error when validation fails or no model is available. One model call is made (the session's current model by default; set the optimizer field in the plugin config to pin a dedicated model)."
+  }
+}

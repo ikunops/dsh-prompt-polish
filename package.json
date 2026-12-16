@@ -1,0 +1,38 @@
+{
+  "name": "dsh-prompt-polish",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "ikunops <308492886@qq.com>",
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "type": "module",
+  "description": "Add a Prompt polish button beside the memory mode badge in the composer: one click restructures the draft into a clear task brief and writes it back, with undo.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
