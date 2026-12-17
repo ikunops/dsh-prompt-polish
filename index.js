@@ -18,6 +18,12 @@ const MAX_INPUT_CHARS = 12000
 const MAX_BODY_BYTES = 256 * 1024
 const DEFAULT_TIMEOUT_MS = 45000
 
+// Registering a route needs the webServer service. Without this dependency the
+// plugin may be applied before webServer is active; the service lookup below
+// then returns undefined and the route is never registered (the SPA fallback
+// answers POST with 405). Cordis re-applies the plugin once webServer is ready.
+export const inject = ['webServer']
+
 const SYSTEM_ZH = [
   '你是需求分析师，负责把口语化的原始需求整理成一份清晰、完整、可直接交给 AI 助手执行的任务说明。',
   '目标是准确理解用户真正想要的结果，并做合理的展开和专业化表达，让另一个 AI 能一次做对，而不是只把原话压缩一遍。',
@@ -506,7 +512,7 @@ async function optimize(ctx, config, body) {
 }
 
 export function apply(ctx, config = {}) {
-  const webServer = serviceOf(ctx, 'webServer')
+  const webServer = ctx.get('webServer') ?? serviceOf(ctx, 'webServer')
   if (webServer === undefined || webServer === null || typeof webServer.register !== 'function') return
   const dispose = webServer.register({
     kind: 'exact',
